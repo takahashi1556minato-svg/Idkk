@@ -15,10 +15,8 @@ jobs:
 
       - name: Extract the zip
         run: |
-          ZIP=$(ls *.zip | head -n1)
-          echo "Found zip: $ZIP"
           mkdir project
-          unzip -q "$ZIP" -d project
+          unzip -q ChestStealer1.zip -d project
           GRADLE_FILE=$(find project -name build.gradle | head -n1)
           echo "PROJECT_DIR=$(dirname "$GRADLE_FILE")" >> "$GITHUB_ENV"
 
